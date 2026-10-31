@@ -1,0 +1,166 @@
+.screening-card {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.card-heading {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  color: #6d45c7;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.card-heading h2 {
+  margin: 10px 0;
+  color: #171923;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.card-heading p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  color: #252b3b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #d8dce5;
+  border-radius: 8px;
+  background: #fff;
+  color: #171923;
+  font: inherit;
+  font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: 2px solid #9b80e5;
+  border-color: #6d45c7;
+}
+
+.screening-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #6d45c7;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.screening-button:hover {
+  background: #5835a9;
+}
+
+.form-message {
+  margin-top: 16px;
+  color: #475569;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .screening-card {
+    padding: 22px;
+  }
+}
+
+.screening-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.result-panel {
+  margin-top: 26px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #faf9ff;
+}
+
+.result-panel h3 {
+  margin: 12px 0;
+  color: #6d45c7;
+  font-size: 19px;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.score strong {
+  color: #6d45c7;
+  font-size: 32px;
+}
+
+.score span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.result-detail {
+  padding: 12px 0;
+  border-top: 1px solid #e5e7eb;
+  overflow-wrap: anywhere;
+}
+
+.result-detail p,
+.result-reason p {
+  margin: 9px 0;
+  font-size: 13px;
+  color: #475569;
+}
+
+.result-reason {
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.result-disclaimer {
+  margin-top: 16px;
+  color: #92400e;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.result-error {
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+}
