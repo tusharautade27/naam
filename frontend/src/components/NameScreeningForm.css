@@ -164,3 +164,81 @@
   color: #b91c1c;
   font-size: 13px;
 }
+
+.analysis-section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.analysis-section h3 {
+  margin: 10px 0 18px;
+  color: #171923;
+  font-size: 18px;
+}
+
+.evidence-group {
+  margin: 12px 0;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.evidence-group strong {
+  color: #252b3b;
+  font-size: 13px;
+}
+
+.evidence-group p {
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.risk-card {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+.risk-card h3 {
+  margin: 10px 0;
+  font-size: 20px;
+}
+
+.risk-card p {
+  margin: 8px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.risk-low {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.risk-low h3 {
+  color: #15803d;
+}
+
+.risk-medium {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.risk-medium h3 {
+  color: #b45309;
+}
+
+.risk-high {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.risk-high h3 {
+  color: #b91c1c;
+}
