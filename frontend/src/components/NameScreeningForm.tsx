@@ -1,6 +1,16 @@
 import { useState, type FormEvent } from 'react'
 import './NameScreeningForm.css'
 
+interface TransliterationEvidence {
+  similarity_score: number
+  transliterated_name: string
+  matched_candidate: string
+  transliteration_scheme: string
+  source_script: string
+  target_script: string
+  candidate_generation_truncated: boolean
+}
+
 interface ScreeningResult {
   original_name: string
   candidate_name: string
@@ -10,12 +20,16 @@ interface ScreeningResult {
   verdict: string
   method: string
   reasons: string[]
+  detected_scripts: {
+    original: string
+    candidate: string
+  }
+  transliteration_evidence: TransliterationEvidence | null
 }
 
 function NameScreeningForm() {
   const [originalName, setOriginalName] = useState('')
   const [candidateName, setCandidateName] = useState('')
-  const [script, setScript] = useState('Latin')
   const [result, setResult] = useState<ScreeningResult | null>(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -74,6 +88,7 @@ function NameScreeningForm() {
             value={originalName}
             onChange={(event) => setOriginalName(event.target.value)}
             placeholder="Enter original name"
+            maxLength={200}
             required
           />
         </div>
@@ -85,24 +100,17 @@ function NameScreeningForm() {
             value={candidateName}
             onChange={(event) => setCandidateName(event.target.value)}
             placeholder="Enter candidate name"
+            maxLength={200}
             required
           />
         </div>
 
-        <div className="form-group">
-          <label htmlFor="script">Primary script</label>
-          <select
-            id="script"
-            value={script}
-            onChange={(event) => setScript(event.target.value)}
-          >
-            <option>Latin</option>
-            <option>Devanagari</option>
-            <option>Tamil</option>
-            <option>Arabic</option>
-            <option>Cyrillic</option>
-            <option>Han</option>
-          </select>
+        <div className="script-detection-note">
+          <strong>Automatic script detection</strong>
+          <p>
+            NAAM automatically detects the writing system of each name.
+            Cross-script comparison currently supports Latin and Devanagari.
+          </p>
         </div>
 
         <button
@@ -133,10 +141,79 @@ function NameScreeningForm() {
           <div className="result-detail">
             <p><strong>Original:</strong> {result.original_name}</p>
             <p><strong>Candidate:</strong> {result.candidate_name}</p>
-            <p><strong>Normalized original:</strong> {result.normalized_original}</p>
-            <p><strong>Normalized candidate:</strong> {result.normalized_candidate}</p>
+            <p>
+              <strong>Normalized original:</strong>{' '}
+              {result.normalized_original}
+            </p>
+            <p>
+              <strong>Normalized candidate:</strong>{' '}
+              {result.normalized_candidate}
+            </p>
             <p><strong>Method:</strong> {result.method}</p>
+            <p>
+              <strong>Original script:</strong>{' '}
+              {result.detected_scripts.original}
+            </p>
+            <p>
+              <strong>Candidate script:</strong>{' '}
+              {result.detected_scripts.candidate}
+            </p>
           </div>
+
+          {result.transliteration_evidence && (
+            <div className="result-evidence">
+              <strong>Cross-script transliteration evidence</strong>
+
+              <p>
+                <strong>Scheme:</strong>{' '}
+                {result.transliteration_evidence.transliteration_scheme}
+              </p>
+
+              <p>
+                <strong>Source script:</strong>{' '}
+                {result.transliteration_evidence.source_script}
+              </p>
+
+              <p>
+                <strong>Target script:</strong>{' '}
+                {result.transliteration_evidence.target_script}
+              </p>
+
+              <p>
+                <strong>Generated transliteration:</strong>{' '}
+                {result.transliteration_evidence.transliterated_name}
+              </p>
+
+              <p>
+                <strong>Best matching candidate:</strong>{' '}
+                {result.transliteration_evidence.matched_candidate}
+              </p>
+
+              <p>
+                <strong>Transliteration similarity:</strong>{' '}
+                {result.transliteration_evidence.similarity_score}%
+              </p>
+              <p>
+                This percentage measures spelling similarity, not confidence
+                that both names identify the same person.
+              </p>
+              {result.transliteration_evidence.candidate_generation_truncated && (
+                <p>
+                  Candidate generation reached its limit. Other possible
+                  spellings may not have been evaluated.
+                </p>
+              )}
+            </div>
+          )}
+
+          {!result.transliteration_evidence && (
+            <div className="result-evidence">
+              <strong>Cross-script evidence</strong>
+              <p>
+                Transliteration was not applied to this name pair.
+              </p>
+            </div>
+          )}
 
           <div className="result-reason">
             <strong>Explanation</strong>
@@ -146,8 +223,9 @@ function NameScreeningForm() {
           </div>
 
           <p className="result-disclaimer">
-            Baseline similarity only. This result does not establish identity.
-            Human review is required.
+            Similarity and transliteration are supporting evidence only.
+            They do not establish identity or prove fraud. Human review
+            is required before making an identity decision.
           </p>
         </div>
       )}
