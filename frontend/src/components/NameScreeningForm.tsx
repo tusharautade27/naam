@@ -1,3 +1,4 @@
+
 import { useState, type FormEvent } from 'react'
 import './NameScreeningForm.css'
 
@@ -27,38 +28,68 @@ interface ScreeningResult {
   transliteration_evidence: TransliterationEvidence | null
 }
 
+interface ExplanationResult {
+  common_parts: string[]
+  missing_parts: string[]
+  additional_parts: string[]
+  spelling_differences: {
+    original_part: string
+    candidate_part: string
+    similarity_score: number
+  }[]
+  name_order_changed: boolean
+  risk_level: 'low' | 'medium' | 'high'
+  recommendation: 'accept' | 'manual_review' | 'reject'
+  explanation: string
+}
+
 function NameScreeningForm() {
   const [originalName, setOriginalName] = useState('')
   const [candidateName, setCandidateName] = useState('')
   const [result, setResult] = useState<ScreeningResult | null>(null)
+  const [explanation, setExplanation] = useState<ExplanationResult | null>(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setResult(null)
+    setExplanation(null)
     setError('')
     setLoading(true)
 
     try {
-      const response = await fetch('http://localhost:8000/api/v1/screen', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          original_name: originalName,
-          candidate_name: candidateName,
-        }),
+      const requestBody = JSON.stringify({
+        original_name: originalName,
+        candidate_name: candidateName,
       })
 
-      const data = await response.json()
+      const [screenResponse, explainResponse] = await Promise.all([
+        fetch('http://localhost:8000/api/v1/screen', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: requestBody,
+        }),
+        fetch('http://localhost:8000/api/v1/explain', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: requestBody,
+        }),
+      ])
 
-      if (!response.ok) {
-        throw new Error(data.detail || 'Name screening failed.')
+      const screenData = await screenResponse.json()
+      const explainData = await explainResponse.json()
+
+      if (!screenResponse.ok) {
+        throw new Error(screenData.detail || 'Name screening failed.')
       }
 
-      setResult(data as ScreeningResult)
+      if (!explainResponse.ok) {
+        throw new Error(explainData.detail || 'Name explanation failed.')
+      }
+
+      setResult(screenData as ScreeningResult)
+      setExplanation(explainData as ExplanationResult)
     } catch (err) {
       setError(
         err instanceof Error
@@ -128,7 +159,7 @@ function NameScreeningForm() {
         </div>
       )}
 
-      {result && (
+      {result && explanation && (
         <div className="result-panel" aria-live="polite">
           <span className="eyebrow">SCREENING RESULT</span>
           <h3>{result.verdict.replaceAll('_', ' ').toUpperCase()}</h3>
@@ -216,16 +247,65 @@ function NameScreeningForm() {
           )}
 
           <div className="result-reason">
-            <strong>Explanation</strong>
+            <strong>Original screening explanation</strong>
             {result.reasons.map((reason) => (
               <p key={reason}>{reason}</p>
             ))}
           </div>
 
+          <div className="analysis-section">
+            <span className="eyebrow">EXPLAINABLE MATCHING</span>
+            <h3>Name comparison evidence</h3>
+
+            <div className="evidence-group">
+              <strong>Common name parts</strong>
+              <p>{explanation.common_parts.join(', ') || 'No common parts found.'}</p>
+            </div>
+
+            <div className="evidence-group">
+              <strong>Spelling differences</strong>
+              {explanation.spelling_differences.length > 0 ? (
+                explanation.spelling_differences.map((difference, index) => (
+                  <p key={`${difference.original_part}-${index}`}>
+                    {difference.original_part} → {difference.candidate_part}
+                    {' '}({difference.similarity_score}% similar)
+                  </p>
+                ))
+              ) : (
+                <p>No spelling differences detected.</p>
+              )}
+            </div>
+
+            <div className="evidence-group">
+              <strong>Missing name parts</strong>
+              <p>{explanation.missing_parts.join(', ') || 'None'}</p>
+            </div>
+
+            <div className="evidence-group">
+              <strong>Additional name parts</strong>
+              <p>{explanation.additional_parts.join(', ') || 'None'}</p>
+            </div>
+
+            <div className="evidence-group">
+              <strong>Name order changed</strong>
+              <p>{explanation.name_order_changed ? 'Yes' : 'No'}</p>
+            </div>
+          </div>
+
+          <div className={`risk-card risk-${explanation.risk_level}`}>
+            <span className="eyebrow">RISK ANALYSIS</span>
+            <h3>{explanation.risk_level.toUpperCase()} RISK</h3>
+            <p>
+              <strong>Recommendation: </strong>
+              {explanation.recommendation.replaceAll('_', ' ').toUpperCase()}
+            </p>
+            <p>{explanation.explanation}</p>
+          </div>
+
           <p className="result-disclaimer">
-            Similarity and transliteration are supporting evidence only.
-            They do not establish identity or prove fraud. Human review
-            is required before making an identity decision.
+            Similarity, transliteration, and rule-based analysis are supporting
+            evidence only. They do not establish identity or prove fraud. Human
+            review is required before making an identity decision or taking action.
           </p>
         </div>
       )}

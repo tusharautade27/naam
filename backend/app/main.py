@@ -1,3 +1,4 @@
+from app.matching.explanation_engine import explain_name_match
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -33,6 +34,15 @@ def health_check():
 def screen_names(request: ScreeningRequest):
     try:
         return match_names(
+            request.original_name,
+            request.candidate_name,
+        )
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+@app.post("/api/v1/explain")
+def explain_names(request: ScreeningRequest):
+    try:
+        return explain_name_match(
             request.original_name,
             request.candidate_name,
         )
