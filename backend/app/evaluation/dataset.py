@@ -1,0 +1,197 @@
+
+"""
+Synthetic evaluation dataset for multilingual name matching.
+
+Labels:
+- match: Both names represent the same person.
+- non_match: Names represent different people.
+"""
+
+EVALUATION_DATASET = []
+
+def add_pairs(pairs, label, category):
+    for name1, name2 in pairs:
+        EVALUATION_DATASET.append({
+            "name1": name1,
+            "name2": name2,
+            "label": label,
+            "category": category,
+        })
+
+
+# 1. Latin names - 30 examples
+add_pairs([
+    ("Rohan", "rohan"),
+    ("Tushar", "TUSHAR"),
+    ("Amit", "Amit"),
+    ("Rahul", "rahul"),
+    ("Priya", "PRIYA"),
+    ("Sneha", "sneha"),
+    ("Arjun", "ARJUN"),
+    ("Neha", "neha"),
+    ("Vikas", "VIKAS"),
+    ("Anjali", "anjali"),
+    ("Sanjay", "SANJAY"),
+    ("Pooja", "pooja"),
+    ("Kiran", "KIRAN"),
+    ("Manish", "manish"),
+    ("Kavita", "KAVITA"),
+    ("Deepak", "deepak"),
+    ("Meena", "MEENA"),
+    ("Nikhil", "nikhil"),
+    ("Swati", "SWATI"),
+    ("Akash", "akash"),
+    ("Mohamed Ali", "mohamed ali"),
+    ("Rajesh Kumar", "RAJESH KUMAR"),
+    ("Aarav Sharma", "aarav sharma"),
+    ("Simran Kaur", "SIMRAN KAUR"),
+    ("Vijay Patil", "vijay patil"),
+    ("Aditya Joshi", "ADITYA JOSHI"),
+    ("Riya Shah", "riya shah"),
+    ("Suresh More", "SURESH MORE"),
+    ("Nitin Pawar", "nitin pawar"),
+    ("Asha Deshmukh", "ASHA DESHMUKH"),
+], "match", "latin")
+
+
+# 2. Devanagari names - 30 examples
+add_pairs([
+    ("रोहन", "रोहन"),
+    ("तुषार", "तुषार"),
+    ("अमित", "अमित"),
+    ("राहुल", "राहुल"),
+    ("प्रिया", "प्रिया"),
+    ("स्नेहा", "स्नेहा"),
+    ("अर्जुन", "अर्जुन"),
+    ("नेहा", "नेहा"),
+    ("विकास", "विकास"),
+    ("अंजली", "अंजली"),
+    ("संजय", "संजय"),
+    ("पूजा", "पूजा"),
+    ("किरण", "किरण"),
+    ("मनीष", "मनीष"),
+    ("कविता", "कविता"),
+    ("दीपक", "दीपक"),
+    ("मीना", "मीना"),
+    ("निखिल", "निखिल"),
+    ("स्वाती", "स्वाती"),
+    ("आकाश", "आकाश"),
+    ("मोहम्मद अली", "मोहम्मद अली"),
+    ("राजेश कुमार", "राजेश कुमार"),
+    ("आरव शर्मा", "आरव शर्मा"),
+    ("सिमरन कौर", "सिमरन कौर"),
+    ("विजय पाटील", "विजय पाटील"),
+    ("आदित्य जोशी", "आदित्य जोशी"),
+    ("रिया शाह", "रिया शाह"),
+    ("सुरेश मोरे", "सुरेश मोरे"),
+    ("नितीन पवार", "नितीन पवार"),
+    ("आशा देशमुख", "आशा देशमुख"),
+], "match", "devanagari")
+
+
+# 3. Cross-script names - 30 examples
+add_pairs([
+    ("Rohan", "रोहन"),
+    ("Tushar", "तुषार"),
+    ("Amit", "अमित"),
+    ("Rahul", "राहुल"),
+    ("Priya", "प्रिया"),
+    ("Sneha", "स्नेहा"),
+    ("Arjun", "अर्जुन"),
+    ("Neha", "नेहा"),
+    ("Vikas", "विकास"),
+    ("Anjali", "अंजली"),
+    ("Sanjay", "संजय"),
+    ("Pooja", "पूजा"),
+    ("Kiran", "किरण"),
+    ("Manish", "मनीष"),
+    ("Kavita", "कविता"),
+    ("Deepak", "दीपक"),
+    ("Meena", "मीना"),
+    ("Nikhil", "निखिल"),
+    ("Swati", "स्वाती"),
+    ("Akash", "आकाश"),
+    ("Mohamed Ali", "मोहम्मद अली"),
+    ("Rajesh Kumar", "राजेश कुमार"),
+    ("Aarav Sharma", "आरव शर्मा"),
+    ("Simran Kaur", "सिमरन कौर"),
+    ("Vijay Patil", "विजय पाटील"),
+    ("Aditya Joshi", "आदित्य जोशी"),
+    ("Riya Shah", "रिया शाह"),
+    ("Suresh More", "सुरेश मोरे"),
+    ("Nitin Pawar", "नितीन पवार"),
+    ("Asha Deshmukh", "आशा देशमुख"),
+], "match", "cross_script")
+
+
+# 4. Spelling variations - 20 examples
+add_pairs([
+    ("Mohamed Ali", "Mohamed Aly"),
+    ("Rahul", "Rahulh"),
+    ("Amit", "Amitt"),
+    ("Sanjay", "Sanjai"),
+    ("Kiran", "Kiraan"),
+    ("Rohan", "Rohan "),
+    ("Vijay", "Vijayh"),
+    ("Suresh", "Sures"),
+    ("Pooja", "Puja"),
+    ("Neha", "Neeha"),
+    ("Aakash", "Akash"),
+    ("Nikhil", "Nikhill"),
+    ("Prakash", "Praksh"),
+    ("Anjali", "Anjalee"),
+    ("Manish", "Maneesh"),
+    ("Deepak", "Dipak"),
+    ("Meena", "Mina"),
+    ("Kavita", "Kavitha"),
+    ("Aditya", "Aditeya"),
+    ("Swati", "Swathi"),
+], "match", "spelling_variation")
+
+
+# 5. Different names - 40 examples
+add_pairs([
+    ("Rohan", "Alexander"),
+    ("Tushar", "Priya"),
+    ("Amit", "Sneha"),
+    ("Rahul", "Anjali"),
+    ("Vikas", "Neha"),
+    ("Arjun", "Kavita"),
+    ("Sanjay", "Meena"),
+    ("Deepak", "Swati"),
+    ("Nikhil", "Pooja"),
+    ("Manish", "Simran"),
+    ("Rohan", "Tushar"),
+    ("Priya", "Vikas"),
+    ("Amit", "Kiran"),
+    ("Sneha", "Rahul"),
+    ("Neha", "Deepak"),
+    ("Anjali", "Nikhil"),
+    ("Kavita", "Sanjay"),
+    ("Meena", "Arjun"),
+    ("Swati", "Manish"),
+    ("Pooja", "Akash"),
+    ("रोहन", "अमित"),
+    ("तुषार", "प्रिया"),
+    ("राहुल", "स्नेहा"),
+    ("अर्जुन", "विकास"),
+    ("नेहा", "अंजली"),
+    ("किरण", "दीपक"),
+    ("मनीष", "पूजा"),
+    ("संजय", "कविता"),
+    ("निखिल", "मीना"),
+    ("आकाश", "स्वाती"),
+    ("Rohan", "अमित"),
+    ("Tushar", "प्रिया"),
+    ("Rahul", "स्नेहा"),
+    ("Amit", "विकास"),
+    ("Priya", "नेहा"),
+    ("Deepak", "अर्जुन"),
+    ("Sanjay", "किरण"),
+    ("Vikas", "मनीष"),
+    ("Neha", "पूजा"),
+    ("Anjali", "निखिल"),
+], "non_match", "different_names")
+
+
+assert len(EVALUATION_DATASET) == 150
