@@ -1,6 +1,15 @@
-
 import { useState, type FormEvent } from 'react'
 import './NameScreeningForm.css'
+
+interface TransliterationEvidence {
+  similarity_score: number
+  transliterated_name: string
+  matched_candidate: string
+  transliteration_scheme: string
+  source_script: string
+  target_script: string
+  candidate_generation_truncated: boolean
+}
 
 interface ScreeningResult {
   original_name: string
@@ -11,6 +20,11 @@ interface ScreeningResult {
   verdict: string
   method: string
   reasons: string[]
+  detected_scripts: {
+    original: string
+    candidate: string
+  }
+  transliteration_evidence: TransliterationEvidence | null
 }
 
 interface ExplanationResult {
@@ -23,15 +37,17 @@ interface ExplanationResult {
     similarity_score: number
   }[]
   name_order_changed: boolean
-  risk_level: 'low' | 'medium' | 'high'
-  recommendation: 'accept' | 'manual_review' | 'reject'
+  recommendation: 'manual_review'
   explanation: string
+}
+
+function getReviewGuidance() {
+  return 'Human review is recommended.'
 }
 
 function NameScreeningForm() {
   const [originalName, setOriginalName] = useState('')
   const [candidateName, setCandidateName] = useState('')
-  const [script, setScript] = useState('Latin')
   const [result, setResult] = useState<ScreeningResult | null>(null)
   const [explanation, setExplanation] = useState<ExplanationResult | null>(null)
   const [error, setError] = useState('')
@@ -90,10 +106,11 @@ function NameScreeningForm() {
   return (
     <section className="screening-card">
       <div className="card-heading">
-        <span className="eyebrow">IDENTITY VERIFICATION</span>
+        <span className="eyebrow">NAME SCREENING</span>
         <h2>Compare two names</h2>
         <p>
-          Check whether differently written names may belong to the same person.
+          Check name similarity across different writing systems and review the
+          matching evidence.
         </p>
       </div>
 
@@ -118,22 +135,6 @@ function NameScreeningForm() {
             placeholder="Enter candidate name"
             required
           />
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="script">Primary script</label>
-          <select
-            id="script"
-            value={script}
-            onChange={(event) => setScript(event.target.value)}
-          >
-            <option>Latin</option>
-            <option>Devanagari</option>
-            <option>Tamil</option>
-            <option>Arabic</option>
-            <option>Cyrillic</option>
-            <option>Han</option>
-          </select>
         </div>
 
         <button
@@ -170,10 +171,55 @@ function NameScreeningForm() {
           </div>
 
           <div className="result-reason">
-            <strong>Original screening explanation</strong>
+            <strong>Screening explanation</strong>
             {result.reasons.map((reason) => (
               <p key={reason}>{reason}</p>
             ))}
+          </div>
+
+          <div className="analysis-section">
+            <span className="eyebrow">SCRIPT DETECTION</span>
+            <h3>Detected writing systems</h3>
+
+            <div className="evidence-group">
+              <p><strong>Original name:</strong> {result.detected_scripts.original}</p>
+              <p><strong>Candidate name:</strong> {result.detected_scripts.candidate}</p>
+            </div>
+
+            {result.transliteration_evidence && (
+              <>
+                <span className="eyebrow">TRANSLITERATION EVIDENCE</span>
+                <div className="evidence-group">
+                  <p>
+                    <strong>Transliteration:</strong>{' '}
+                    {result.transliteration_evidence.transliterated_name}
+                  </p>
+                  <p>
+                    <strong>Matched candidate:</strong>{' '}
+                    {result.transliteration_evidence.matched_candidate}
+                  </p>
+                  <p>
+                    <strong>Script direction:</strong>{' '}
+                    {result.transliteration_evidence.source_script} →{' '}
+                    {result.transliteration_evidence.target_script}
+                  </p>
+                  <p>
+                    <strong>Scheme:</strong>{' '}
+                    {result.transliteration_evidence.transliteration_scheme}
+                  </p>
+                  <p>
+                    <strong>Transliteration similarity:</strong>{' '}
+                    {result.transliteration_evidence.similarity_score}%
+                  </p>
+                  <p>
+                    <strong>Candidate generation limited:</strong>{' '}
+                    {result.transliteration_evidence.candidate_generation_truncated
+                      ? 'Yes'
+                      : 'No'}
+                  </p>
+                </div>
+              </>
+            )}
           </div>
 
           <div className="analysis-section">
@@ -215,19 +261,17 @@ function NameScreeningForm() {
             </div>
           </div>
 
-          <div className={`risk-card risk-${explanation.risk_level}`}>
-            <span className="eyebrow">RISK ANALYSIS</span>
-            <h3>{explanation.risk_level.toUpperCase()} RISK</h3>
-            <p>
-              <strong>Recommendation: </strong>
-              {explanation.recommendation.replaceAll('_', ' ').toUpperCase()}
-            </p>
+          <div className="assessment-card">
+            <span className="eyebrow">MATCHING ASSESSMENT</span>
+            <h3>Review guidance</h3>
+            <p>{getReviewGuidance()}</p>
             <p>{explanation.explanation}</p>
           </div>
 
           <p className="result-disclaimer">
-            This is a preliminary rule-based assessment, not a fraud or identity
-            decision. Human review is required before taking action.
+            This is a preliminary, rule-based name comparison. Similarity and
+            transliteration evidence do not establish identity. Human review is
+            required before taking action.
           </p>
         </div>
       )}
