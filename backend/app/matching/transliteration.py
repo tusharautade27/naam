@@ -37,23 +37,45 @@ def detect_script(name: str) -> str:
 
 def _itrans_variants(itrans: str) -> tuple[list[str], bool]:
     """
-    Generate common Latin spelling variants from an ITRANS representation.
+    Generate Latin spelling candidates while preserving ITRANS distinctions.
 
-    The original ITRANS representation is retained separately because
-    uppercase characters can encode phonetic distinctions. Candidate
-    spellings are case-folded intentionally for ordinary Roman-name input.
+    Diacritic forms retain phonetic distinctions. Common Roman spellings are
+    included as alternatives because names are often written without diacritics.
     """
-    choices = []
+    token_variants = {
+        "RRi": ("ṛ", "ri"),
+        "RRI": ("ṝ", "rri"),
+        "Th": ("ṭh", "th"),
+        "~N": ("ṅ", "ng"),
+        "C": ("ch",),
+        "Dh": ("ḍh", "dh"),
+        "Sh": ("ṣ", "sh"),
+        "T": ("ṭ", "t"),
+        "D": ("ḍ", "d"),
+        "N": ("ṇ", "n"),
+        "L": ("ḷ", "l"),
+        "A": ("ā", "a", "aa"),
+        "I": ("ī", "i", "ee"),
+        "U": ("ū", "u", "oo"),
+    }
 
-    for character in itrans:
-        if character == "A":
-            choices.append(("a", "aa"))
-        elif character == "I":
-            choices.append(("i", "ee"))
-        elif character == "U":
-            choices.append(("u", "oo"))
+    tokens = sorted(token_variants, key=len, reverse=True)
+    choices = []
+    index = 0
+
+    while index < len(itrans):
+        matched_token = next(
+            (token for token in tokens if itrans.startswith(token, index)),
+            None,
+        )
+
+        if matched_token is not None:
+            choices.append(token_variants[matched_token])
+            index += len(matched_token)
         else:
-            choices.append((character.casefold(),))
+            character = itrans[index]
+            choices.append((character,))
+            index += 1
 
     total_combinations = math.prod(len(choice) for choice in choices)
     truncated = total_combinations > MAX_CANDIDATE_COMBINATIONS

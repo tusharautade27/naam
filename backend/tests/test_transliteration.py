@@ -120,3 +120,49 @@ def test_candidate_limit_is_exposed_in_matching_evidence():
         is True
     )
 
+def test_itrans_retroflex_and_sibilant_distinctions_are_preserved():
+    retroflex = generate_devanagari_latin_candidates("ट")
+    retroflex_aspirated = generate_devanagari_latin_candidates("ठ")
+    dental_distinct = generate_devanagari_latin_candidates("ड")
+    retroflex_nasal = generate_devanagari_latin_candidates("ण")
+    retroflex_sibilant = generate_devanagari_latin_candidates("ष")
+    palatal_sibilant = generate_devanagari_latin_candidates("श")
+
+    assert retroflex["transliterated_name"] == "Ta"
+    assert retroflex_aspirated["transliterated_name"] == "Tha"
+    assert dental_distinct["transliterated_name"] == "Da"
+    assert retroflex_nasal["transliterated_name"] == "Na"
+    assert retroflex_sibilant["transliterated_name"] == "Sha"
+    assert palatal_sibilant["transliterated_name"] == "sha"
+
+    assert "ṭ" in retroflex["candidates"]
+    assert "ṭh" in retroflex_aspirated["candidates"]
+    assert "ḍ" in dental_distinct["candidates"]
+    assert "ṇ" in retroflex_nasal["candidates"]
+    assert "ṣ" in retroflex_sibilant["candidates"]
+
+
+def test_common_roman_spelling_remains_a_candidate():
+    result = generate_devanagari_latin_candidates("तुषार")
+
+    assert "tushar" in result["candidates"]
+    assert "tuṣār" in result["candidates"]
+
+def test_additional_itrans_uppercase_distinctions_are_preserved():
+    velar_nasal = generate_devanagari_latin_candidates("ङ")
+    aspirated_palatal = generate_devanagari_latin_candidates("छ")
+    long_vocalic_r = generate_devanagari_latin_candidates("ॠ")
+
+    assert velar_nasal["transliterated_name"] == "~Na"
+    assert "ṅ" in velar_nasal["candidates"]
+    assert "ng" in velar_nasal["candidates"]
+
+    assert aspirated_palatal["transliterated_name"] == "Cha"
+    assert "chha" in aspirated_palatal["candidates"]
+    assert "chh" in aspirated_palatal["candidates"]
+
+    assert long_vocalic_r["transliterated_name"] == "RRI"
+    assert "ṝ" in long_vocalic_r["candidates"]
+    assert "rri" in long_vocalic_r["candidates"]
+    assert "ri" not in long_vocalic_r["candidates"]
+
