@@ -42,22 +42,18 @@ def evaluate_dataset(dataset: list[dict] | None = None) -> dict:
                 "error": str(error),
             })
 
-    valid_results = [
-        result for result in results
-        if result["predicted_label"] != "error"
-    ]
-
-    overall_metrics = calculate_metrics(valid_results)
+    # Include all cases so errors are counted in the report.
+    overall_metrics = calculate_metrics(results)
 
     category_metrics = {}
 
     categories = sorted({
-        item["category"] for item in valid_results
+        item["category"] for item in results
     })
 
     for category in categories:
         category_results = [
-            item for item in valid_results
+            item for item in results
             if item["category"] == category
         ]
 
@@ -68,5 +64,6 @@ def evaluate_dataset(dataset: list[dict] | None = None) -> dict:
     return {
         "overall": overall_metrics,
         "by_category": category_metrics,
+        "error_count": overall_metrics["error_count"],
         "results": results,
     }

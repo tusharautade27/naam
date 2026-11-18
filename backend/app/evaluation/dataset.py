@@ -2,9 +2,22 @@
 """
 Synthetic evaluation dataset for multilingual name matching.
 
+Important:
+The labels in this dataset are synthetic assumed labels created
+for initial algorithm evaluation. They are not verified identity
+ground-truth labels.
+
+A spelling or transliteration similarity does not prove that two
+names belong to the same person. Similarly, different-looking names
+do not establish that they belong to different people.
+
+The dataset is intended for preliminary benchmarking of the
+matching algorithm and should not be used to make real identity,
+fraud, or compliance decisions.
+
 Labels:
-- match: Both names represent the same person.
-- non_match: Names represent different people.
+- match: Assumed positive match for evaluation purposes.
+- non_match: Assumed negative match for evaluation purposes.
 """
 
 EVALUATION_DATASET = []
