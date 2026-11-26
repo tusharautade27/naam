@@ -48,4 +48,3 @@ def explain_names(request: ScreeningRequest):
         )
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error)) from error
-    

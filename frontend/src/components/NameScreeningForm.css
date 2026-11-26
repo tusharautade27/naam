@@ -165,6 +165,47 @@
   font-size: 13px;
 }
 
+.script-detection-note {
+  margin-bottom: 20px;
+  padding: 13px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #faf9ff;
+}
+
+.script-detection-note strong {
+  color: #6d45c7;
+  font-size: 13px;
+}
+
+.script-detection-note p {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.result-evidence {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #ddd6fe;
+  border-radius: 9px;
+  background: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.result-evidence > strong {
+  color: #6d45c7;
+  font-size: 14px;
+}
+
+.result-evidence p {
+  margin: 10px 0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .analysis-section {
   margin-top: 22px;
   padding-top: 18px;

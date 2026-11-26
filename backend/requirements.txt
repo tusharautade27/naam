@@ -3,3 +3,5 @@ uvicorn[standard]
 rapidfuzz
 pytest
 httpx
+
+indic-transliteration==2.3.82
