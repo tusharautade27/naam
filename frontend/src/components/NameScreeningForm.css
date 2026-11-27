@@ -368,47 +368,57 @@
   line-height: 1.6;
 }
 
-.risk-card {
-  margin-top: 20px;
-  padding: 18px;
-  border-radius: 10px;
-  border: 1px solid #e5e7eb;
+/* Cross-script evidence and matching assessment */
+.analysis-section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(165, 150, 255, 0.14);
 }
 
-.risk-card h3 {
-  margin: 10px 0;
-  font-size: 20px;
+.analysis-section h3 {
+  margin: 10px 0 18px;
+  color: #e4defb;
+  font-size: 18px;
 }
 
-.risk-card p {
-  margin: 8px 0;
+.evidence-group {
+  margin: 12px 0;
+  padding: 12px;
+  background: rgba(139, 92, 246, 0.06);
+  border: 1px solid rgba(165, 150, 255, 0.14);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.evidence-group strong {
+  color: #e4defb;
+  font-size: 13px;
+}
+
+.evidence-group p {
+  margin: 7px 0 0;
+  color: #aaa9c5;
   font-size: 13px;
   line-height: 1.6;
 }
 
-.risk-low {
-  background: #f0fdf4;
-  border-color: #bbf7d0;
+.assessment-card {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid rgba(165, 150, 255, 0.2);
+  border-radius: 10px;
+  background: rgba(139, 92, 246, 0.07);
 }
 
-.risk-low h3 {
-  color: #15803d;
+.assessment-card h3 {
+  margin: 10px 0;
+  color: #c1a7ff;
+  font-size: 20px;
 }
 
-.risk-medium {
-  background: #fffbeb;
-  border-color: #fde68a;
-}
-
-.risk-medium h3 {
-  color: #b45309;
-}
-
-.risk-high {
-  background: #fef2f2;
-  border-color: #fecaca;
-}
-
-.risk-high h3 {
-  color: #b91c1c;
+.assessment-card p {
+  margin: 8px 0;
+  color: #aaa9c5;
+  font-size: 13px;
+  line-height: 1.6;
 }
