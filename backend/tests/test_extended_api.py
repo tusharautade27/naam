@@ -2,6 +2,8 @@
 
 from fastapi.testclient import TestClient
 
+from app.security.csv_handler import DEFAULT_MAX_CSV_BYTES
+
 from app.main import app
 
 client = TestClient(app, raise_server_exceptions=False)
@@ -77,6 +79,18 @@ def test_bulk_csv_rejects_non_csv_extension():
         files={"file": ("bad.txt", b"original_name\nRahul", "text/plain")},
     )
     assert resp.status_code == 422
+
+
+
+def test_bulk_csv_rejects_oversized_upload():
+    oversized_csv = b"a" * (DEFAULT_MAX_CSV_BYTES + 1)
+
+    resp = client.post(
+        "/api/v1/screen/bulk",
+        files={"file": ("large.csv", oversized_csv, "text/csv")},
+    )
+
+    assert resp.status_code == 413
 
 
 def test_review_status_and_adversary_and_comprehensive_endpoints():

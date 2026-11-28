@@ -26,7 +26,11 @@ from app.screening.watchlist import (
     screen_against_watchlist,
     set_review_status,
 )
-from app.security.csv_handler import export_results_to_csv, parse_and_validate_csv
+from app.security.csv_handler import (
+    DEFAULT_MAX_CSV_BYTES,
+    export_results_to_csv,
+    parse_and_validate_csv,
+)
 
 logger = logging.getLogger("naam")
 
@@ -273,11 +277,26 @@ def screen_watchlist(request: WatchlistScreenRequest):
 @app.post("/api/v1/screen/bulk")
 async def bulk_screen_csv(file: UploadFile = File(...)):
     """Upload a validated CSV for batch pair or UN/OFAC watchlist screening."""
-    raw = await file.read()
+    raw = bytearray()
+
     try:
-        parsed = parse_and_validate_csv(raw, filename=file.filename)
+        while chunk := await file.read(64 * 1024):
+            raw.extend(chunk)
+
+            if len(raw) > DEFAULT_MAX_CSV_BYTES:
+                raise HTTPException(
+                    status_code=413,
+                    detail=(
+                        "CSV file exceeds maximum allowed size "
+                        f"({DEFAULT_MAX_CSV_BYTES} bytes)."
+                    ),
+                )
+
+        parsed = parse_and_validate_csv(bytes(raw), filename=file.filename)
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error)) from error
+    finally:
+        await file.close()
 
     results: list[dict[str, Any]] = []
     for row in parsed["valid_rows"]:
