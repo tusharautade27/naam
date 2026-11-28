@@ -61,3 +61,50 @@ def test_empty_dataset():
     assert report["overall"]["total"] == 0
     assert report["overall"]["f1_score"] == 0.0
     assert report["by_category"] == {}
+
+
+def test_report_flags_synthetic_labels_and_lists_review_cases():
+    report = evaluate_dataset()
+
+    assert report["label_type"] == "synthetic_assumed_labels"
+    assert "not verified identity ground truth" in report["label_notice"]
+    assert report["manual_review_cases"] is not None
+    assert sum(report["verdict_counts"].values()) == 150
+
+
+def test_misclassified_cases_match_error_counts():
+    report = evaluate_dataset()
+    overall = report["overall"]
+
+    assert len(report["misclassified_cases"]) == (
+        overall["false_positive"] + overall["false_negative"]
+    )
+
+
+def test_supplementary_dataset_covers_new_categories():
+    from app.evaluation.dataset import SUPPLEMENTARY_DATASET
+
+    report = evaluate_dataset(SUPPLEMENTARY_DATASET)
+
+    assert {"name_order", "punctuation", "cross_script_multipart",
+            "multipart_different", "mixed_script"} == set(report["by_category"])
+    assert report["overall"]["false_positive"] == 0
+    assert report["overall"]["error_count"] == 0
+
+
+def test_invalid_pair_is_counted_as_error():
+    report = evaluate_dataset([
+        {"name1": "!!!", "name2": "Rahul", "label": "non_match", "category": "x"}
+    ])
+
+    assert report["error_count"] == 1
+
+
+def test_markdown_report_renders_both_datasets():
+    from app.evaluation.report import render_markdown_report
+
+    text = render_markdown_report()
+
+    assert "synthetic assumed labels" in text
+    assert "Benchmark dataset" in text
+    assert "Supplementary dataset" in text

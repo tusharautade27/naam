@@ -3,5 +3,9 @@ uvicorn[standard]
 rapidfuzz
 pytest
 httpx
+numpy
+scikit-learn
+faiss-cpu
+python-multipart
 
 indic-transliteration==2.3.82

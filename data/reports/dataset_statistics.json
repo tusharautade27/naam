@@ -1,0 +1,66 @@
+{
+  "dataset_name": "NAAM Name Atlas (Six-Script Synthetic Benchmark)",
+  "total_pairs": 1605,
+  "unique_entities": 50,
+  "entities_per_split": {
+    "train": 25,
+    "val": 10,
+    "test": 15
+  },
+  "leakage_check": {
+    "train_val_overlap": 0,
+    "train_test_overlap": 0,
+    "val_test_overlap": 0
+  },
+  "splits": {
+    "test": 473,
+    "train": 822,
+    "val": 310
+  },
+  "labels": {
+    "match": 1083,
+    "non_match": 522
+  },
+  "categories": {
+    "cross_script": 675,
+    "hard_negative": 522,
+    "initial_expansion": 46,
+    "missing_or_additional_part": 46,
+    "name_order": 46,
+    "romanization_variant": 100,
+    "same_script": 50,
+    "single_name": 20,
+    "spelling_variation": 50,
+    "unicode_homoglyph": 50
+  },
+  "script_pairs": {
+    "Arabic-Cyrillic": 14,
+    "Arabic-Devanagari": 50,
+    "Arabic-Han": 50,
+    "Arabic-Latin": 106,
+    "Arabic-Tamil": 66,
+    "Cyrillic-Devanagari": 50,
+    "Cyrillic-Han": 63,
+    "Cyrillic-Latin": 102,
+    "Cyrillic-Tamil": 50,
+    "Devanagari-Han": 50,
+    "Devanagari-Latin": 116,
+    "Devanagari-Tamil": 61,
+    "Han-Latin": 111,
+    "Han-Tamil": 50,
+    "Latin-Latin": 514,
+    "Latin-Mixed": 50,
+    "Latin-Tamil": 102
+  },
+  "origin_groups_audit_only": {
+    "arabic_middle_eastern": 319,
+    "east_asian": 322,
+    "slavic_cyrillic": 321,
+    "south_asian": 318,
+    "western_latin": 325
+  },
+  "label_sources": {
+    "synthetic_assumed": 1605
+  },
+  "governance_notice": "All pairs in Name Atlas use synthetic_assumed labels for research and capstone benchmarking. They are NOT verified real-world identity ground truth."
+}
