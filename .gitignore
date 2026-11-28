@@ -218,3 +218,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# macOS and Node.js
+.DS_Store
+node_modules/

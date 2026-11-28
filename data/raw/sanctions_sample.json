@@ -1,0 +1,169 @@
+{
+  "metadata": {
+    "source_type": "documented_local_sample_data",
+    "notice": "Local sample watchlist modeled on public UN Consolidated List and OFAC SDN schemas for offline academic screening demonstration. NOT a live external sanctions feed.",
+    "scripts_covered": ["Latin", "Devanagari", "Tamil", "Arabic", "Cyrillic", "Han"]
+  },
+  "entries": [
+    {
+      "record_id": "UN-SAMPLE-001",
+      "list_source": "UN_CONSOLIDATED_SAMPLE",
+      "primary_name": "Tariq Al-Mansoor",
+      "script": "Latin",
+      "aliases": ["طارق المنصور", "Tarek Al Mansur", "Тарик Аль-Мансур"],
+      "dob": "1974-03-18",
+      "country": "Syria",
+      "program": "UN-1267-SAMPLE"
+    },
+    {
+      "record_id": "UN-SAMPLE-002",
+      "list_source": "UN_CONSOLIDATED_SAMPLE",
+      "primary_name": "محمد علي",
+      "script": "Arabic",
+      "aliases": ["Muhammad Ali", "Mohamed Ali", "Мухаммад Али", "मुहम्मद अली"],
+      "dob": "1981-07-04",
+      "country": "Libya",
+      "program": "UN-1970-SAMPLE"
+    },
+    {
+      "record_id": "OFAC-SAMPLE-003",
+      "list_source": "OFAC_SDN_SAMPLE",
+      "primary_name": "Иван Петров",
+      "script": "Cyrillic",
+      "aliases": ["Ivan Petrov", "Petrov, Ivan", "إيفان بيتروف"],
+      "dob": "1969-11-22",
+      "country": "Russia",
+      "program": "OFAC-EO14024-SAMPLE"
+    },
+    {
+      "record_id": "OFAC-SAMPLE-004",
+      "list_source": "OFAC_SDN_SAMPLE",
+      "primary_name": "张伟",
+      "script": "Han",
+      "aliases": ["Zhang Wei", "Wei Zhang", "Чжан Вэй"],
+      "dob": "1978-05-11",
+      "country": "China",
+      "program": "OFAC-NPWMD-SAMPLE"
+    },
+    {
+      "record_id": "UN-SAMPLE-005",
+      "list_source": "UN_CONSOLIDATED_SAMPLE",
+      "primary_name": "राहुल शर्मा",
+      "script": "Devanagari",
+      "aliases": ["Rahul Sharma", "Sharma, Rahul", "ராகுல் சர்மா", "راهول شارما"],
+      "dob": "1985-09-14",
+      "country": "India",
+      "program": "UN-SAMPLE-DEMO"
+    },
+    {
+      "record_id": "OFAC-SAMPLE-006",
+      "list_source": "OFAC_SDN_SAMPLE",
+      "primary_name": "சுரேஷ் கிருஷ்ணன்",
+      "script": "Tamil",
+      "aliases": ["Suresh Krishnan", "सुरेश कृष्णन", "Суреш Кришнан"],
+      "dob": "1976-01-30",
+      "country": "Sri Lanka",
+      "program": "OFAC-SAMPLE-DEMO"
+    },
+    {
+      "record_id": "OFAC-SAMPLE-007",
+      "list_source": "OFAC_SDN_SAMPLE",
+      "primary_name": "Elena Volkova",
+      "script": "Latin",
+      "aliases": ["Елена Волкова", "Yelena Volkova", "叶莲娜 沃尔科娃"],
+      "dob": "1982-12-09",
+      "country": "Belarus",
+      "program": "OFAC-BELARUS-SAMPLE"
+    },
+    {
+      "record_id": "UN-SAMPLE-008",
+      "list_source": "UN_CONSOLIDATED_SAMPLE",
+      "primary_name": "خالد إبراهيم",
+      "script": "Arabic",
+      "aliases": ["Khalid Ibrahim", "Khaled Ebrahim", "खालिद इब्राहिम"],
+      "dob": "1971-06-25",
+      "country": "Iraq",
+      "program": "UN-1518-SAMPLE"
+    },
+    {
+      "record_id": "OFAC-SAMPLE-009",
+      "list_source": "OFAC_SDN_SAMPLE",
+      "primary_name": "王芳",
+      "script": "Han",
+      "aliases": ["Wang Fang", "Fang Wang", "Ван Фан"],
+      "dob": "1988-02-19",
+      "country": "China",
+      "program": "OFAC-CYBER2-SAMPLE"
+    },
+    {
+      "record_id": "OFAC-SAMPLE-010",
+      "list_source": "OFAC_SDN_SAMPLE",
+      "primary_name": "Dmitry Morozov",
+      "script": "Latin",
+      "aliases": ["Дмитрий Морозов", "Dmitri Morozov", "ديمتري موروزوف"],
+      "dob": "1965-08-03",
+      "country": "Russia",
+      "program": "OFAC-EO14024-SAMPLE"
+    },
+    {
+      "record_id": "UN-SAMPLE-011",
+      "list_source": "UN_CONSOLIDATED_SAMPLE",
+      "primary_name": "فاطمة منصور",
+      "script": "Arabic",
+      "aliases": ["Fatima Mansour", "Fatimah Mansur", "फातिमा मंसूर"],
+      "dob": "1980-04-12",
+      "country": "Lebanon",
+      "program": "UN-SAMPLE-DEMO"
+    },
+    {
+      "record_id": "OFAC-SAMPLE-012",
+      "list_source": "OFAC_SDN_SAMPLE",
+      "primary_name": "Patrick O'Brien",
+      "script": "Latin",
+      "aliases": ["Patrick OBrien", "Патрик О'Брайен", "पैट्रिक ओब्रायन"],
+      "dob": "1973-10-07",
+      "country": "Ireland",
+      "program": "OFAC-SAMPLE-DEMO"
+    },
+    {
+      "record_id": "UN-SAMPLE-013",
+      "list_source": "UN_CONSOLIDATED_SAMPLE",
+      "primary_name": "अमित कुमार",
+      "script": "Devanagari",
+      "aliases": ["Amit Kumar", "A. Kumar", "أميت كومار"],
+      "dob": "1987-05-27",
+      "country": "India",
+      "program": "UN-SAMPLE-DEMO"
+    },
+    {
+      "record_id": "OFAC-SAMPLE-014",
+      "list_source": "OFAC_SDN_SAMPLE",
+      "primary_name": "Сергей Соколов",
+      "script": "Cyrillic",
+      "aliases": ["Sergei Sokolov", "Sergey Sokolov", "سيرغي سوكولوف"],
+      "dob": "1970-01-15",
+      "country": "Ukraine",
+      "program": "OFAC-UKRAINE-SAMPLE"
+    },
+    {
+      "record_id": "UN-SAMPLE-015",
+      "list_source": "UN_CONSOLIDATED_SAMPLE",
+      "primary_name": "陈磊",
+      "script": "Han",
+      "aliases": ["Chen Lei", "Lei Chen", "Чэнь Лэй"],
+      "dob": "1984-11-02",
+      "country": "China",
+      "program": "UN-SAMPLE-DEMO"
+    },
+    {
+      "record_id": "OFAC-SAMPLE-016",
+      "list_source": "OFAC_SDN_SAMPLE",
+      "primary_name": "கவிதா மேனன்",
+      "script": "Tamil",
+      "aliases": ["Kavita Menon", "Kavitha Menon", "कविता मेनन"],
+      "dob": "1989-07-21",
+      "country": "India",
+      "program": "OFAC-SAMPLE-DEMO"
+    }
+  ]
+}

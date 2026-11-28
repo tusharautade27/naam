@@ -422,3 +422,82 @@
   font-size: 13px;
   line-height: 1.6;
 }
+
+/* --- Additions: examples, validation, alignment, empty state --- */
+.example-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.example-label {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.example-chip {
+  padding: 6px 12px;
+  border: 1px solid #ddd6fe;
+  border-radius: 999px;
+  background: #faf9ff;
+  color: #6d45c7;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.example-chip:hover {
+  background: #ede9fe;
+}
+
+.field-hint {
+  display: block;
+  margin-top: 6px;
+  color: #94a3b8;
+  font-size: 12px;
+  text-align: right;
+}
+
+.field-hint-error {
+  color: #b91c1c;
+  text-align: left;
+}
+
+.form-group input[aria-invalid='true'] {
+  border-color: #dc2626;
+}
+
+.empty-state {
+  margin: 20px 0 0;
+  padding: 14px;
+  border: 1px dashed #ddd6fe;
+  border-radius: 10px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.alignment-table {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.alignment-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #faf9ff;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.alignment-status {
+  color: #6d45c7;
+  font-size: 12px;
+}

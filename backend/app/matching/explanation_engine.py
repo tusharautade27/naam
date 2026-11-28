@@ -1,92 +1,108 @@
+"""Explainable matching evidence for human reviewers.
 
-from collections import Counter
+The explanation is derived from the same alignment used by ``match_names``,
+so no matching work is repeated. NAAM never decides whether two records
+belong to the same person: ``recommendation`` is always ``manual_review``.
+"""
 
-from rapidfuzz.fuzz import ratio
+from app.matching.name_matcher import match_names
 
-from app.matching.name_matcher import normalize_name
+ASSESSMENT_TYPE = "heuristic_not_an_identity_decision"
+
+
+def _explanation_text(match: dict) -> str:
+    alignment = match["alignment"]
+    pairs = alignment["pairs"]
+    score = match["similarity_score"]
+    exact = [p for p in pairs if p["similarity_score"] == 100]
+    cross = bool(pairs) and all("matched_candidate" in p for p in pairs)
+
+    if alignment["fully_aligned"] and pairs and len(exact) == len(pairs):
+        text = "All name parts match"
+        if cross:
+            text += " through transliteration"
+        if alignment["order_changed"]:
+            text += ", but their order is different"
+        return text + "."
+    if score >= 85:
+        return "The names are highly similar, but some name parts differ."
+    if score >= 60:
+        return "The names have moderate similarity and need human review."
+    return "The names have low similarity and appear substantially different."
+
+
+def _review_guidance(match: dict) -> str:
+    base = (
+        "Human review is required. Similarity and transliteration evidence "
+        "do not establish that two records belong to the same person."
+    )
+    alignment = match["alignment"]
+    notes = []
+    if alignment["unmatched_original"] or alignment["unmatched_candidate"]:
+        notes.append("Check the name parts that could not be matched.")
+    if any(p["status"] in ("similar", "transliteration_similar")
+           for p in alignment["pairs"]):
+        notes.append("Check the spelling differences between paired parts.")
+    if alignment["order_changed"]:
+        notes.append("Check whether the name order reflects a different "
+                     "naming convention.")
+    evidence = match["transliteration_evidence"]
+    if evidence and evidence["candidate_generation_truncated"]:
+        notes.append("Transliteration candidates were limited, so some "
+                     "spellings may not have been compared.")
+    return " ".join([base, *notes])
+
+
+def explain_from_match(match: dict) -> dict:
+    """Build the explanation from an existing ``match_names`` result."""
+    alignment = match["alignment"]
+    pairs = alignment["pairs"]
+
+    common_parts = [
+        p["original_part"] for p in pairs if p["similarity_score"] == 100
+    ]
+    spelling_differences = [
+        {
+            "original_part": p["original_part"],
+            "candidate_part": p["candidate_part"],
+            "similarity_score": p["similarity_score"],
+        }
+        for p in pairs
+        if p["similarity_score"] < 100
+    ]
+    transliteration_matches = [
+        {
+            "original_part": p["original_part"],
+            "candidate_part": p["candidate_part"],
+            "transliterated_name": p["transliterated_name"],
+            "matched_candidate": p["matched_candidate"],
+            "similarity_score": p["similarity_score"],
+        }
+        for p in pairs
+        if "matched_candidate" in p
+    ]
+
+    return {
+        "original_name": match["original_name"],
+        "candidate_name": match["candidate_name"],
+        "normalized_original": match["normalized_original"],
+        "normalized_candidate": match["normalized_candidate"],
+        "detected_scripts": match["detected_scripts"],
+        "similarity_score": match["similarity_score"],
+        "common_parts": common_parts,
+        "missing_parts": alignment["unmatched_original"],
+        "additional_parts": alignment["unmatched_candidate"],
+        "spelling_differences": spelling_differences,
+        "transliteration_matches": transliteration_matches,
+        "name_order_changed": alignment["order_changed"],
+        "part_alignment": pairs,
+        "recommendation": "manual_review",
+        "explanation": _explanation_text(match),
+        "review_guidance": _review_guidance(match),
+        "assessment_type": ASSESSMENT_TYPE,
+    }
 
 
 def explain_name_match(original_name: str, candidate_name: str) -> dict:
-    """Generate explainable evidence and a preliminary risk assessment."""
-
-    original = normalize_name(original_name)
-    candidate = normalize_name(candidate_name)
-
-    if not original or not candidate:
-        raise ValueError("Both names must contain non-whitespace characters.")
-
-    original_parts = original.split()
-    candidate_parts = candidate.split()
-
-    original_counts = Counter(original_parts)
-    candidate_counts = Counter(candidate_parts)
-
-    common_counts = original_counts & candidate_counts
-    common_parts = list(common_counts.elements())
-
-    missing_parts = list((original_counts - candidate_counts).elements())
-    additional_parts = list((candidate_counts - original_counts).elements())
-
-    spelling_differences = []
-    unmatched_original = missing_parts.copy()
-    unmatched_candidate = additional_parts.copy()
-
-    # Find likely spelling variations between unmatched name parts.
-    for original_part in missing_parts:
-        if not unmatched_candidate:
-            break
-
-        best_candidate = max(
-            unmatched_candidate,
-            key=lambda part: ratio(original_part, part),
-        )
-        similarity = round(ratio(original_part, best_candidate))
-
-        if similarity >= 60:
-            spelling_differences.append({
-                "original_part": original_part,
-                "candidate_part": best_candidate,
-                "similarity_score": similarity,
-            })
-            unmatched_original.remove(original_part)
-            unmatched_candidate.remove(best_candidate)
-
-    overall_score = round(ratio(original, candidate))
-    same_parts = not missing_parts and not additional_parts
-    order_changed = same_parts and original_parts != candidate_parts
-
-    if same_parts:
-        risk_level = "low"
-        recommendation = "accept"
-        explanation = (
-            "All name parts match."
-            if not order_changed
-            else "All name parts match, but their order is different."
-        )
-    elif overall_score >= 85:
-        risk_level = "medium"
-        recommendation = "manual_review"
-        explanation = "The names are highly similar, but some name parts differ."
-    elif overall_score >= 60:
-        risk_level = "medium"
-        recommendation = "manual_review"
-        explanation = "The names have moderate similarity and need human review."
-    else:
-        risk_level = "high"
-        recommendation = "reject"
-        explanation = "The names have low similarity and appear substantially different."
-
-    return {
-        "original_name": original_name,
-        "candidate_name": candidate_name,
-        "similarity_score": overall_score,
-        "common_parts": common_parts,
-        "missing_parts": unmatched_original,
-        "additional_parts": unmatched_candidate,
-        "spelling_differences": spelling_differences,
-        "name_order_changed": order_changed,
-        "risk_level": risk_level,
-        "recommendation": recommendation,
-        "explanation": explanation,
-        "assessment_type": "heuristic_not_a_fraud_decision",
-    }
+    """Generate explainable evidence for two names (no identity decision)."""
+    return explain_from_match(match_names(original_name, candidate_name))

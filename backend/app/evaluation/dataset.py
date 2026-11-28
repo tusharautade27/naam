@@ -208,3 +208,65 @@ add_pairs([
 
 
 assert len(EVALUATION_DATASET) == 150
+
+
+# ---------------------------------------------------------------------------
+# Supplementary synthetic dataset (name order, punctuation, multi-part
+# cross-script, mixed script). Same caveat as above: labels are synthetic
+# assumed labels, not verified identity ground truth. It is kept separate so
+# the original 150-pair benchmark stays unchanged.
+# ---------------------------------------------------------------------------
+
+SUPPLEMENTARY_DATASET = []
+
+
+def _add_supplementary(pairs, label, category):
+    for name1, name2 in pairs:
+        SUPPLEMENTARY_DATASET.append({
+            "name1": name1,
+            "name2": name2,
+            "label": label,
+            "category": category,
+        })
+
+
+_add_supplementary([
+    ("Rahul Sharma", "Sharma Rahul"),
+    ("Priya Singh", "Singh Priya"),
+    ("Amit Kumar", "Kumar Amit"),
+    ("राहुल शर्मा", "शर्मा राहुल"),
+    ("Rahul Sharma", "शर्मा राहुल"),
+    ("राहुल शर्मा", "Sharma Rahul"),
+], "match", "name_order")
+
+_add_supplementary([
+    ("O'Brien", "OBrien"),
+    ("Sharma, Rahul", "Rahul Sharma"),
+    ("Rahul  Sharma", "rahul-sharma"),
+    ("R. Sharma", "R Sharma"),
+    ("Mary-Ann Joseph", "Mary Ann Joseph"),
+    ("Ｒａｈｕｌ", "Rahul"),
+], "match", "punctuation")
+
+_add_supplementary([
+    ("Rahul Sharma", "राहुल शर्मा"),
+    ("Rajesh Kumar", "राजेश कुमार"),
+    ("Priya Singh", "प्रिया सिंह"),
+    ("Amit Kumar", "अमित कुमार"),
+    ("राहुल शर्मा", "Rahul Sharma"),
+    ("अमित कुमार", "Amit Kumar"),
+], "match", "cross_script_multipart")
+
+_add_supplementary([
+    ("Rahul Sharma", "Amit Kumar"),
+    ("Rahul Sharma", "अमित कुमार"),
+    ("राहुल शर्मा", "Priya Singh"),
+    ("Sharma, Priya", "Rahul Kumar"),
+    ("Neha Verma", "Deepak Joshi"),
+    ("नेहा वर्मा", "Deepak Joshi"),
+], "non_match", "multipart_different")
+
+_add_supplementary([
+    ("Tushar तुषार", "Tushar"),
+    ("Rahul राहुल", "राहुल"),
+], "match", "mixed_script")

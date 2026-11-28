@@ -1,12 +1,66 @@
-
+import { useEffect, useState } from 'react'
 import NameScreeningForm from './components/NameScreeningForm'
+import WatchlistWorkbench from './components/WatchlistWorkbench'
+import BulkScreeningPanel from './components/BulkScreeningPanel'
+import EvaluationDashboard from './components/EvaluationDashboard'
+import AdversaryDashboard from './components/AdversaryDashboard'
+import AuditDashboard from './components/AuditDashboard'
+import { fetchComprehensiveEvaluation } from './api'
+import type { ComprehensiveEvaluationResponse } from './types'
 import './App.css'
+import './components/Workbench.css'
+
+type ActiveView =
+  | 'pair'
+  | 'watchlist'
+  | 'bulk'
+  | 'evaluation'
+  | 'adversary'
+  | 'audit'
+
+const NAV_ITEMS: { id: ActiveView; label: string; icon: string }[] = [
+  { id: 'pair', label: 'Pair screening', icon: '⌕' },
+  { id: 'watchlist', label: 'UN/OFAC watchlist', icon: '⚑' },
+  { id: 'bulk', label: 'Bulk CSV', icon: '⇪' },
+  { id: 'evaluation', label: 'Evaluation & baselines', icon: '▤' },
+  { id: 'adversary', label: 'Adversary red team', icon: '⚡' },
+  { id: 'audit', label: 'Risk & fairness audit', icon: '⚖' },
+]
 
 function App() {
+  const [activeView, setActiveView] = useState<ActiveView>('pair')
+  const [comprehensive, setComprehensive] =
+    useState<ComprehensiveEvaluationResponse | null>(null)
+  const [riskAlpha, setRiskAlpha] = useState<number>(0.15)
+  const [compError, setCompError] = useState('')
+
+  useEffect(() => {
+    let cancelled = false
+    fetchComprehensiveEvaluation(riskAlpha)
+      .then((res) => {
+        if (!cancelled) {
+          setComprehensive(res)
+          setCompError('')
+        }
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setCompError(
+            err instanceof Error ? err.message : 'Unable to load comprehensive metrics.',
+          )
+        }
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [riskAlpha])
+
+  const activeLabel = NAV_ITEMS.find((n) => n.id === activeView)?.label ?? 'Overview'
+
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <a href="/" className="brand">
+        <a href="#overview" className="brand" onClick={() => setActiveView('pair')}>
           <span className="brand-symbol">N</span>
           <span>
             NAAM
@@ -15,22 +69,19 @@ function App() {
         </a>
 
         <div className="sidebar-section">
-          <span className="sidebar-label">WORKSPACE</span>
-
-          <a href="#overview" className="sidebar-link active">
-            <span className="nav-icon">⌂</span>
-            Overview
-          </a>
-
-          <a href="#screening" className="sidebar-link">
-            <span className="nav-icon">⌕</span>
-            Name screening
-          </a>
-
-          <a href="#technology" className="sidebar-link">
-            <span className="nav-icon">✧</span>
-            AI technology
-          </a>
+          <span className="sidebar-label">WORKBENCH</span>
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`sidebar-link ${activeView === item.id ? 'active' : ''}`}
+              style={{ width: '100%', background: activeView === item.id ? undefined : 'transparent', textAlign: 'left' }}
+              onClick={() => setActiveView(item.id)}
+            >
+              <span className="nav-icon">{item.icon}</span>
+              {item.label}
+            </button>
+          ))}
         </div>
 
         <div className="sidebar-bottom">
@@ -38,11 +89,11 @@ function App() {
             <span className="status-dot" />
             <span>
               <strong>System ready</strong>
-              <small>Screening workspace</small>
+              <small>6-script local CPU engine</small>
             </span>
           </div>
 
-          <div className="sidebar-version">NAAM · AI PLATFORM</div>
+          <div className="sidebar-version">NAAM · CAPSTONE 2026</div>
         </div>
       </aside>
 
@@ -51,41 +102,59 @@ function App() {
           <div className="breadcrumb">
             <span>Workspace</span>
             <span className="breadcrumb-divider">/</span>
-            <strong>Overview</strong>
+            <strong>{activeLabel}</strong>
           </div>
 
           <div className="topbar-right">
             <span className="topbar-status">
               <span className="status-dot" />
-              AI ENGINE
+              HUMAN-IN-THE-LOOP
             </span>
             <div className="profile-avatar">N</div>
           </div>
         </header>
+
+        <nav className="wb-mobile-nav" aria-label="Mobile navigation">
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`wb-tab ${activeView === item.id ? 'active' : ''}`}
+              onClick={() => setActiveView(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
 
         <div className="dashboard-content" id="overview">
           <section className="hero-section">
             <div className="hero-copy">
               <div className="hero-badge">
                 <span className="hero-badge-icon">✦</span>
-                MULTILINGUAL AI INTELLIGENCE
+                SIX-SCRIPT CROSS-LINGUAL SCREENING
               </div>
 
               <h1>
-                Every script.
+                Across scripts.
                 <br />
-                <span>One identity.</span>
+                <span>Understand names.</span>
               </h1>
 
               <p>
-                Understand name variations across languages and writing
-                systems with intelligent, explainable name matching.
+                Latin, Devanagari, Tamil, Arabic, Cyrillic, and Han name screening
+                with FAISS retrieval, Linguist &amp; Adjudicator agents, adversarial
+                testing, and statistical risk &amp; fairness auditing.
               </p>
 
-              <a href="#screening" className="hero-cta">
-                Start screening
+              <button
+                type="button"
+                className="hero-cta"
+                onClick={() => setActiveView('watchlist')}
+              >
+                Screen UN/OFAC Watchlist
                 <span>↗</span>
-              </a>
+              </button>
             </div>
 
             <div className="hero-visual" aria-hidden="true">
@@ -107,57 +176,52 @@ function App() {
 
               <div className="visual-caption">
                 <span className="status-dot" />
-                CROSS-SCRIPT INTELLIGENCE
+                6-SCRIPT INTELLIGENCE
               </div>
             </div>
           </section>
 
-          <section className="feature-strip" id="technology">
-            <div className="feature-item">
-              <span className="feature-icon">文</span>
-              <div>
-                <strong>Multilingual</strong>
-                <small>Across writing systems</small>
-              </div>
+          <div className="wb-tabs" role="tablist" aria-label="Workbench views">
+            {NAV_ITEMS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={activeView === item.id}
+                className={`wb-tab ${activeView === item.id ? 'active' : ''}`}
+                onClick={() => setActiveView(item.id)}
+              >
+                {item.icon} {item.label}
+              </button>
+            ))}
+          </div>
+
+          {compError && (
+            <div className="result-error" role="alert" style={{ marginBottom: 16 }}>
+              {compError}
             </div>
+          )}
 
-            <div className="feature-item">
-              <span className="feature-icon">⌘</span>
-              <div>
-                <strong>Explainable AI</strong>
-                <small>Understand every result</small>
-              </div>
-            </div>
-
-            <div className="feature-item">
-              <span className="feature-icon">◎</span>
-              <div>
-                <strong>Human review</strong>
-                <small>Responsible screening</small>
-              </div>
-            </div>
-          </section>
-
-          <section className="workspace-section" id="screening">
-            <div className="section-heading">
-              <div>
-                <span className="section-eyebrow">INTELLIGENCE WORKSPACE</span>
-                <h2>Name screening</h2>
-                <p>Compare two names and explore their matching signals.</p>
-              </div>
-
-              <span className="workspace-tag">
-                <span className="status-dot" />
-                READY TO ANALYZE
-              </span>
-            </div>
-
-            <NameScreeningForm />
-          </section>
+          {activeView === 'pair' && <NameScreeningForm />}
+          {activeView === 'watchlist' && <WatchlistWorkbench />}
+          {activeView === 'bulk' && <BulkScreeningPanel />}
+          {activeView === 'evaluation' && (
+            <EvaluationDashboard comprehensive={comprehensive} />
+          )}
+          {activeView === 'adversary' && (
+            <AdversaryDashboard report={comprehensive} />
+          )}
+          {activeView === 'audit' && (
+            <AuditDashboard
+              report={comprehensive}
+              alpha={riskAlpha}
+              onAlphaChange={setRiskAlpha}
+            />
+          )}
 
           <footer className="app-footer">
-            <span>NAAM · Multilingual Name Matching</span>
-            <span>AI-assisted identity intelligence</span>
+            <span>NAAM · Multilingual Six-Script Name Matching &amp; Screening</span>
+            <span>Human approval mandatory · No automated sanctions decisions</span>
           </footer>
         </div>
       </main>
