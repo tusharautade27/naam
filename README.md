@@ -52,7 +52,7 @@ cd backend
 .venv/bin/python scripts/train_retriever.py
 .venv/bin/python scripts/run_full_evaluation.py
 
-# Backend tests (140 tests)
+# Backend tests (141 tests)
 .venv/bin/python -m pytest -v
 
 # Frontend lint & production build
